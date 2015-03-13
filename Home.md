@@ -1,3 +1,3 @@
-![](https://github.com/fimtra/datafission/blob/master/docs/images/datafission%20icon.png)
+![](https://github.com/fimtra/datafission/blob/master/docs/images/datafission%20icon.png) 
 
-Welcome to the datafission wiki!
+#Welcome to the datafission wiki!
