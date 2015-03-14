@@ -1,4 +1,4 @@
-![](https://github.com/fimtra/datafission/blob/master/docs/images/work-in-progress.png)
+![]()
 
 **General concept for benchmarking**
 
