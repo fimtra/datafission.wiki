@@ -1,4 +1,4 @@
-#Tutorial showing how to use the Datafission API.
+#How to use the Datafission API.
 The ubiquitous 'hello world' tutorial. It performs the following actions:
   1. constructs a context
   1. constructs a proxy context
