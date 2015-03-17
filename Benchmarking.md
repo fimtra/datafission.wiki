@@ -1,5 +1,3 @@
-![](https://github.com/fimtra/datafission/blob/master/docs/images/work-in-progress.png)
-
 #Benchmarking
 
 Datafission has a built-in benchmarking test that establishes an *expected* latency for subscribers receiving published updates (RX latency). The test requires running two processes; a publisher and a subscriber. 
