@@ -25,13 +25,13 @@ To explain the concept further, consider the following “FooBar” record with 
  
     +----------------+
     | Record: FooBar |
-    +--------+-------|
+    +--------+-------+
     | Field1 | 0     |
-    +--------+-------|
+    +--------+-------+
     | Field2 | 0     |
-    +--------+-------|
+    +--------+-------+
     | Field3 | 0     |
-    +--------+-------|
+    +--------+-------+
 
 The following sequence of independent changes occurs to the record in the publisher; 
  1. Field1 value set to 1
@@ -45,13 +45,13 @@ Observers of the FooBar record see the record state change, atomically, from the
 
     +----------------+
     | Record: FooBar |
-    +--------+-------|
+    +--------+-------+
     | Field1 | 2     |
-    +--------+-------|
+    +--------+-------+
     | Field3 | 0     |
-    +--------+-------|
+    +--------+-------+
     | Field4 | 15    |
-    +--------+-------|
+    +--------+-------+
 
 The structure of the record, as seen by observers, changes in a single atomic action. At the observer end, the atomic change is applied to the local copy of the record resulting in the resolved, new state.
 
