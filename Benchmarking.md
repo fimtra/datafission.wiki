@@ -27,7 +27,7 @@ Run the class `BenchmarkSubscriber [optional IP address of the publisher to conn
 ##Results
 
 ###Localhost mode results
-The benchmark tests have been run on 2 machines:
+The benchmark tests have been run on 2 machines.
 
     +-------------------------+---------+--------------+--------------------+
     | Machine                 | JVM      | OS          | Average RX latency |
@@ -35,3 +35,7 @@ The benchmark tests have been run on 2 machines:
     | Intel core i3 @ 2.53Ghz | 1.7.0_72 | Windows 7   | 15 us              |
     | Intel core i5 @ 1.6 Ghz | 1.7.0_72 | Windows 8.1 | 9 us               |
     +-------------------------+----------+-------------+--------------------+
+
+###Network mode results
+A benchmark run was performed using the core i5 machine has the publisher and the core i3 machine as the subscriber. Both machines are connected over an 802.11n wireless network (150Mbps) with good signal strength. The average RX latency was 56 usec. However from the graph it is apparent that over the network the RX latency is not as stable as for the localhost test, which is to be expected.
+
