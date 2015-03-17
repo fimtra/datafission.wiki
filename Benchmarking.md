@@ -25,5 +25,13 @@ Run the class `BenchmarkPublisher [optional IP address to bind the publisher to]
 Run the class `BenchmarkSubscriber [optional IP address of the publisher to connect to]`. If no IP address is provided, the test defaults to using the loopback device IP (127.0.0.1).
 
 ##Results
-**COMING NEXT***
 
+###Localhost mode results
+The benchmark tests have been run on 2 machines:
+
+    +-------------------------+---------+--------------+--------------------+
+    | Machine                 | JVM      | OS          | Average RX latency |
+    +-------------------------+----------+-------------+--------------------+
+    | Intel core i3 @ 2.53Ghz | 1.7.0_72 | Windows 7   | 15 us              |
+    | Intel core i5 @ 1.6 Ghz | 1.7.0_72 | Windows 8.1 | 9 us               |
+    +-------------------------+----------+-------------+--------------------+
