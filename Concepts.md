@@ -42,14 +42,15 @@ The following sequence of independent changes occurs to the record in the publis
 When the publisher publishes the atomic change to this record, all the independent changes above are combined into a single atomic change and distributed to observers.
 
 Observers of the FooBar record see the record state change, atomically, from the initial state above to this below:
+
     +----------------+
     | Record: FooBar |
     +--------+-------|
     | Field1 | 2     |
     +--------+-------|
-    | Field2 | 0     |
+    | Field3 | 0     |
     +--------+-------|
-    | Field3 | 15     |
+    | Field4 | 15    |
     +--------+-------|
 
 The structure of the record, as seen by observers, changes in a single atomic action. At the observer end, the atomic change is applied to the local copy of the record resulting in the resolved, new state.
