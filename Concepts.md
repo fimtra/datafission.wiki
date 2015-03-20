@@ -105,9 +105,13 @@ An end point address is composed of a node and a port. The node is typically the
 Datafission has a native RPC framework that allows a Context to expose functions that can be invoked remotely. The framework has a unique feature: a 2-phase timeout. The phases for a timeout are:
     
     +--------------------+-------------------------------------------------------------------------------------------------------+
-    + Phase              + Description                                                                                                +
-    + Execution start    + This is the time between invoking in the proxy and the RPC execution starting in the remote context. +
-    + Execution duration + This is the time allowed for the execution to complete after it has started in the remote context. +
+    | Phase              | Description                                                                                           |
+    +--------------------+-------------------------------------------------------------------------------------------------------+
+    | Execution start    | This is the time between invoking in the proxy and the RPC execution starting in the remote context.  |
+    +--------------------+-------------------------------------------------------------------------------------------------------+
+    | Execution duration + This is the time allowed for the execution to complete after it has started in the remote context.    |
+    +--------------------+-------------------------------------------------------------------------------------------------------+
+
 
 The timeouts are defined when executing the RPC, by default they are both 5 seconds.
 
