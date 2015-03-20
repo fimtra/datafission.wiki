@@ -2,6 +2,7 @@
 
 # Welcome to the datafission wiki
 *Contents*
+  - [Introduction](https://github.com/fimtra/datafission/wiki/Introduction)
   - [Concepts](https://github.com/fimtra/datafission/wiki/Concepts)
   - [Tutorial](https://github.com/fimtra/datafission/wiki/Tutorial)
   - [Benchmarking](https://github.com/fimtra/datafission/wiki/Benchmarking)
