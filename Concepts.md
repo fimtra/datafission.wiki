@@ -97,7 +97,7 @@ Blocking a core thread can cause an *event stall* scenario where there are no mo
 
 # Connectivity
 ## End-point Address
-Datafission describes a connection in terms of an EndPointAddress. This is used to abstract the connection point of a publisher from the technology implementation specifics. In TCP terms, the end point address for a publisher is a server socket. 
+Datafission describes a connection in terms of an `EndPointAddress`. This is used to abstract the connection point of a publisher from the technology implementation specifics. In TCP terms, the end point address for a publisher is a server socket. 
 
 An end point address is composed of a node and a port. The node is typically the IP address of the host the service runs on. The port is a TCP port. However these two components of an endpoint can quite easily be translated into a topic-space address for a message-oriented technology.
 
