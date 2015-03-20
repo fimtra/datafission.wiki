@@ -68,4 +68,54 @@ Data flow is one-way between a context and proxy. The context holds the records 
 In contrast to this, RPC invocation is in the opposite direction; from proxy to context. This also reflects another general pattern in real-time data systems where the publisher exposes control procedures that can be invoked by the subscribers.
 
 # Event Model
-**COMING NEXT**
+Datafission uses a bespoke task queue that makes efficient use of available threads. Real-time data systems require tasks in different contexts to be executed in-order; many systems designs end up having single-threaded executors to handle task processing for a single context, leading to a proliferation of threads that, most of the time, are idle.
+
+Datafission addresses this by having a pool of threads that execute tasks from a specialised task queue that manages two genres of tasks:
+  1. Sequential tasks; these are tasks that are maintained in sequence with respect to their context. 
+  2. Coalescing tasks; these are tasks that can replace earlier, un-executed tasks, in the same context.
+
+Both task genres declare the context they are bound to. These two task genres ensure in-order execution of tasks and skipping of old, out-of-date tasks using a single pool of threads. By sizing the thread pool to be the same number as the available cores a very efficient task processing engine exists that does not suffer from thread context switching.
+
+The diagram below illustrates the composition of the task queue. The queue can be thought of as being a linked-list of task contexts. Each task context has its own internal queue of tasks that are bound to the same context. In the diagram, there are four task contexts in the queue diagram, three are sequential and one is coalescing (the diamond). 
+
+
+![](https://github.com/fimtra/datafission/blob/master/docs/images/task%20queue%20concepts%201.png)
+
+When a sequential task is added to the task queue, it is added to the end of the internal queue for its matching task context. This ensures in-order execution of all the tasks in that context. In contrast, a coalescing task will simply overwrite its entry in its task context.
+
+On execution of a sequential task context, the first task in the task context’s internal queue is removed and executed by a thread in the pool then the entire task context is re-added to the back of the task queue and the next task context is taken from the queue. 
+
+![](https://github.com/fimtra/datafission/blob/master/docs/images/task%20queue%20concepts%202.png)
+
+As the thread pool number increases, so does the through-put of task context execution and a maximum execution parallelism of task contexts equal to the number of threads in the pool.
+
+## Core Threads
+The threads in the thread pool associated with the task queue are known as the “core threads”. There is only one thread pool and task queue per virtual machine (VM). This is a key concept as it means that all proxy and service instances running in the same VM share the processing throughput of the core threads. 
+
+## Event Stall
+Blocking a core thread can cause an *event stall* scenario where there are no more core threads available to process any events. The only methods where application code can possibly block a core thread are the `IRecordListener.onChange` and `IRpcExecutionHandler.execute` methods. So long as these are efficiently coded, an event stall cannot happen.
+
+# Connectivity
+## End-point Address
+Datafission describes a connection in terms of an EndPointAddress. This is used to abstract the connection point of a publisher from the technology implementation specifics. In TCP terms, the end point address for a publisher is a server socket. 
+
+An end point address is composed of a node and a port. The node is typically the IP address of the host the service runs on. The port is a TCP port. However these two components of an endpoint can quite easily be translated into a topic-space address for a message-oriented technology.
+
+# Remote Procedure Calls
+Datafission has a native RPC framework that allows a Context to expose functions that can be invoked remotely. The framework has a unique feature: a 2-phase timeout. The phases for a timeout are:
+    
+    +--------------------+-------------------------------------------------------------------------------------------------------+
+    + Phase              + Description                                                                                                +
+    + Execution start    + This is the time between invoking in the proxy and the RPC execution starting in the remote context. +
+    + Execution duration + This is the time allowed for the execution to complete after it has started in the remote context. +
+
+The timeouts are defined when executing the RPC, by default they are both 5 seconds.
+
+## Threading issues for RPCs
+**WARNING:** if an RPC is invoked from the body of the `IRecordListener.onChange` method or the body of the `IRpcExecutionHandler.execute` method, there is an event stall danger.
+However, it is always safe to execute an RPC using the executeNoReponse method as there is no response and thus no thread blocking.
+
+# Fast-producer scenarios
+A proxy has no control over the record publishing rate of the context it is connected to. To solve the situation where the data rates are too fast for application code in the `IRecordListener.onChange` to process efficiently, the listener can be replaced with a `CoalescingRecordListener`. This provides a means to consume the updates from the remote context, batch them up and essentially produce an atomic change representing multiple atomic changes made to the record.
+
+However the `CoalescingRecordListener` cannot be used if the service publishes discrete changes that cannot be coalesced into a single, bigger change.
