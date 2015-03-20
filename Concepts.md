@@ -1,12 +1,11 @@
-![](https://github.com/fimtra/datafission/blob/master/docs/images/work-in-progress.png)
-
 # Data Model
 A context holds data. All data is represented using *records*. A record is a dictionary (or map) of key-value field pairs. The keys are strings that identify the field. The value of a field can be one of the following native types; 
- - TextValue (String)
- - LongValue (8-byte integral)
- - DoubleValue (8-byte floating point)
- - BlobValue (byte[])
- - sub-map
+ - `TextValue (String)`
+ - `LongValue (8-byte integral)`
+ - `DoubleValue (8-byte floating point)`
+ - `BlobValue (byte[])`
+ - `sub-map`
+
 This allows a full range of data attributes to be modelled using a record.
 
 Records are identified by a name. The name of a record is unique within its declaring context.
