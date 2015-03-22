@@ -108,7 +108,7 @@ Datafission has a native RPC framework that allows a Context to expose functions
     +--------------------+-------------------------------------------------------------------------------------------------------+
     | Execution start    | This is the time between invoking in the proxy and the RPC execution starting in the remote context.  |
     +--------------------+-------------------------------------------------------------------------------------------------------+
-    | Execution duration + This is the time allowed for the execution to complete after it has started in the remote context.    |
+    | Execution duration | This is the time allowed for the execution to complete after it has started in the remote context.    |
     +--------------------+-------------------------------------------------------------------------------------------------------+
 
 
