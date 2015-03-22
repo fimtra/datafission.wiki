@@ -127,4 +127,4 @@ However, it is always safe to execute an RPC using the executeNoReponse method a
 # Fast-producer scenarios
 A proxy has no control over the record publishing rate of the context it is connected to. To solve the situation where the data rates are too fast for application code in the `IRecordListener.onChange` to process efficiently, the listener can be replaced with a `CoalescingRecordListener`. This provides a means to consume the updates from the remote context, batch them up and essentially produce an atomic change representing multiple atomic changes made to the record.
 
-However the `CoalescingRecordListener` cannot be used if the service publishes discrete changes that cannot be coalesced into a single, bigger change.
+However the `CoalescingRecordListener` cannot be used if a context publishes discrete changes that cannot be coalesced into a single, bigger change.
