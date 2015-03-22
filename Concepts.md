@@ -100,6 +100,12 @@ Datafission describes a connection in terms of an `EndPointAddress`. This is use
 
 An end point address is composed of a node and a port. The node is typically the IP address of the host the service runs on. The port is a TCP port. However these two components of an endpoint can quite easily be translated into a topic-space address for a message-oriented technology.
 
+## Connection Monitoring
+All connections between a publisher and proxy are monitored for aliveness. This is achieved by every VM having a `ConnectionWatchdog` that monitors connections. When a connection is established, the `ConnectionWatchdog` starts to monitor it. The watchdog periodically sends a heartbeat message to all registered connections and checks each connection to verify that a heartbeat (or data) has been received from the other end of the connection (received data can count as a heartbeat). If no heartbeat or data has been received for a specified number of periods (default 3, period default 5000ms) then the watchdog closes the connection. If a heartbeat cannot be sent, the watchdog also closes the connection.
+
+## Connection Auto-Reconnect
+If a connection between a publisher and a proxy closes unexpectedly (i.e. without the proxy being destroyed), the proxy re-initiates the connection. When the connection is re-established, the proxy re-subscribes for all records that were previously subscribed for. This mechanism ensures that auto-reconnect occurs and also ensures that all data in the proxy is refreshed and is live.
+
 # Remote Procedure Calls
 Datafission has a native RPC framework that allows a Context to expose functions that can be invoked remotely. The framework has a unique feature: a 2-phase timeout. The phases for a timeout are:
     
