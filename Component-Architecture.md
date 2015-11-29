@@ -1,5 +1,3 @@
-![](https://github.com/fimtra/datafission/blob/master/docs/images/work-in-progress.png)
-
 # Architecture Overview
 
 ![](https://github.com/fimtra/datafission/blob/master/docs/images/datafission%20architecture.png)
